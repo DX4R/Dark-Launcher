@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DARK LAUNCHER v1.3.7</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Красивая анимация запуска лаунчера -->
+  <div id="rl-boot-anim" class="rl-boot-anim" aria-hidden="true">
+    <div class="rl-boot-glow"></div>
+    <div class="rl-boot-center">
+      <div class="rl-boot-mark"></div>
+      <div class="rl-boot-title" id="rl-boot-title">DARK LAUNCHER</div>
+    </div>
+    <div class="rl-boot-line"><span id="rl-boot-bar"></span></div>
+    <div class="rl-boot-status" id="rl-boot-status">Запуск Dark Launcher...</div>
+  </div>
+
+  <div class="rl-shell">
+    <!-- Левая вертикальная панель в стиле CD Projekt REDlauncher -->
+    <aside class="rl-sidebar" id="rl-sidebar">
+      <div class="rl-brand">
+        <div class="rl-brand-mark"></div>
+        <div style="flex:1;min-width:0;">
+          <span class="rl-brand-title" id="rl-brand-title">DARK LAUNCHER</span>
+        </div>
+        <button id="btn-toggle-sidebar" class="rl-side-collapse" type="button" title="Скрыть боковое меню">◀</button>
+      </div>
+
+      <div class="rl-side-label-row">
+        <span class="rl-side-label">БИБЛИОТЕКА ИГР</span>
+        <button id="btn-filter-installed" class="rl-filter-btn" type="button" title="Показывать только скачанные игры">Скачанные</button>
+      </div>
+      <div id="rl-game-list" class="rl-game-list"></div>
+
+      <!-- Выпадающее строгое меню настроек -->
+      <div id="settings-drawer" class="rl-settings-drawer hidden">
+        <div class="rl-set-head">
+          <span>НАСТРОЙКИ</span>
+          <b id="rl-self-ver-note">v1.3.7</b>
+        </div>
+        <label class="rl-set-field">
+          <span>ПАПКА ИГР</span>
+          <input id="inp-install-dir" type="text" placeholder="C:\Users\...\Games">
+        </label>
+        <label class="rl-set-check">
+          <input id="chk-autostart" type="checkbox">
+          <span>Автозагрузка с Windows</span>
+        </label>
+        <label class="rl-set-check">
+          <input id="chk-start-minimized" type="checkbox">
+          <span>Свёрнуто при старте</span>
+        </label>
+        <label class="rl-set-check">
+          <input id="chk-check-updates-start" type="checkbox">
+          <span>Проверка обновлений при запуске</span>
+        </label>
+        <label class="rl-set-check">
+          <input id="chk-shortcut-install" type="checkbox">
+          <span>Ярлык игры при загрузке</span>
+        </label>
+        <label class="rl-set-check">
+          <input id="chk-reorder-mode" type="checkbox">
+          <span>Изменение порядка игр</span>
+        </label>
+        <label class="rl-set-check">
+          <input id="chk-menu-music" type="checkbox">
+          <span>Музыка в лаунчере</span>
+        </label>
+        <label class="rl-set-check">
+          <input id="chk-rusya-mode" type="checkbox">
+          <span>Режим Тётя Руся</span>
+        </label>
+        <div class="rl-set-btns">
+          <button id="btn-set-install-launcher" class="rl-side-btn rl-set-upd hidden" type="button">⬇ Установить лаунчер</button>
+          <button id="btn-settings-self-update" class="rl-side-btn rl-set-upd" type="button">⬇ Обновить лаунчер</button>
+          <button id="btn-set-save" class="rl-set-save" type="button">Сохранить</button>
+        </div>
+      </div>
+
+      <div class="rl-side-actions">
+        <button id="btn-install-launcher" class="rl-side-btn rl-install-launcher hidden" type="button">⬇ Установить DARK LAUNCHER</button>
+        <button id="btn-self-update" class="rl-side-btn rl-self-update hidden" type="button">⬇ Обновить лаунчер</button>
+        <div class="rl-side-row">
+          <button id="btn-scan-pc" class="rl-side-btn rl-scan-sm" type="button">🔍 Поиск игр на ПК</button>
+          <button id="btn-open-settings" class="rl-side-btn rl-settings-icon" type="button" title="Настройки">⚙</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Правая основная область -->
+    <main class="rl-main">
+      <button id="btn-open-sidebar" class="rl-side-open hidden" type="button" title="Открыть боковое меню">☰</button>
+      <div class="rl-hero-bg" id="rl-hero-bg"></div>
+      <div class="rl-hero-vignette"></div>
+      <div class="rl-glitch-overlay hidden" id="rl-glitch-overlay" aria-hidden="true"></div>
+      <div class="rl-top-right-hud">
+        <button id="rl-mini-dl" class="rl-mini-dl hidden" type="button" title="Перейти к скачиваемой игре">
+          <span class="rl-mini-dl-icon">⬇</span>
+          <span class="rl-mini-dl-info">
+            <b id="rl-mini-dl-name">Загрузка...</b>
+            <i class="rl-mini-dl-track"><em id="rl-mini-dl-fill"></em></i>
+          </span>
+          <span class="rl-mini-dl-pct" id="rl-mini-dl-pct">0%</span>
+        </button>
+        <div class="rl-version-corner" id="rl-launcher-ver">v1.3.7</div>
+      </div>
+      <div class="rl-char-stage hidden" id="rl-char-stage">
+        <div class="rl-char-glow"></div>
+        <img id="rl-char-img" alt="">
+      </div>
+
+      <section class="rl-content">
+        <!-- Заголовок и описание выбранной игры -->
+        <div class="rl-hero-info">
+          <div class="rl-status-badge" id="rl-status-badge">НЕ УСТАНОВЛЕНО</div>
+          <h1 class="rl-game-title" id="rl-game-title">Подключите репозиторий GitHub</h1>
+          <p class="rl-game-desc" id="rl-game-desc">
+            Укажите ваш никнейм на GitHub или добавьте нужный репозиторий, чтобы скачивать релизы и автоматически обновлять игры прямо с GitHub.
+          </p>
+
+          <div class="rl-meta-row">
+            <div class="rl-meta-box">
+              <span>ЛОКАЛЬНАЯ ВЕРСИЯ</span>
+              <b id="rl-local-ver">—</b>
+            </div>
+            <div class="rl-meta-box">
+              <span>ВЕРСИЯ НА GITHUB</span>
+              <b id="rl-remote-ver">—</b>
+            </div>
+            <div class="rl-meta-box">
+              <span>ОБНОВЛЕНО</span>
+              <b id="rl-updated-at">—</b>
+            </div>
+          </div>
+
+          <!-- Панель запуска / скачивания / обновления -->
+          <div class="rl-action-bar">
+            <button id="btn-primary-action" class="rl-play-btn" type="button">
+              <span id="rl-play-label">УСТАНОВИТЬ</span>
+            </button>
+            <div class="rl-more-wrap" id="rl-more-wrap">
+              <button id="btn-more-menu" class="rl-icon-btn rl-more-btn" type="button" title="Дополнительные действия">...</button>
+              <div id="rl-more-menu" class="rl-more-menu hidden">
+                <button id="btn-verify-pc" class="rl-more-item" type="button">🛡 Проверить целостность файлов</button>
+                <button id="btn-locate-pc" class="rl-more-item" type="button">📂 Указать игру на ПК</button>
+                <button id="btn-open-dir" class="rl-more-item hidden" type="button">📁 Папка игры</button>
+                <button id="btn-create-shortcut" class="rl-more-item hidden" type="button">🖥 Создать ярлык на рабочем столе</button>
+                <div class="rl-more-sep"></div>
+                <button id="btn-open-notes" class="rl-more-item" type="button">📋 Список изменений</button>
+                <button id="btn-check-updates" class="rl-more-item" type="button">↻ Проверить обновления</button>
+                <button id="btn-open-github" class="rl-more-item" type="button">↗ Открыть GitHub</button>
+                <button id="btn-uninstall" class="rl-more-item danger hidden" type="button">🗑 Удалить игру</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Прогресс-бар внизу экрана -->
+      <div id="rl-progress-wrap" class="rl-progress-wrap hidden">
+        <div class="rl-progress-head">
+          <span id="rl-progress-text">Подготовка...</span>
+          <span id="rl-progress-pct">0%</span>
+        </div>
+        <div class="rl-progress-track">
+          <div id="rl-progress-fill" class="rl-progress-fill"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Модальное окно: Выбор папки установки игры -->
+  <div id="modal-install" class="rl-modal hidden">
+    <div class="rl-modal-card">
+      <div class="rl-modal-kicker">УСТАНОВКА ИГРЫ</div>
+      <h3 id="install-modal-title">Куда установить игру?</h3>
+      <label class="rl-field">
+        <span>Папка установки (по умолчанию — C:\Dark Launcher\Games)</span>
+        <div class="rl-path-row">
+          <input id="inp-game-install-dir" type="text" placeholder="C:\Dark Launcher\Games\...">
+          <button id="btn-browse-install-dir" class="rl-ghost-btn" type="button">📂 Обзор</button>
+        </div>
+      </label>
+      <div class="rl-modal-actions">
+        <button id="btn-install-confirm" class="rl-play-btn sm" type="button">Установить</button>
+        <button id="btn-install-cancel" class="rl-ghost-btn" type="button">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Список изменений -->
+  <div id="modal-notes" class="rl-modal hidden">
+    <div class="rl-modal-card rl-modal-wide">
+      <div class="rl-modal-kicker" id="rl-notes-sub">GITHUB RELEASES</div>
+      <h3>📋 Список изменений</h3>
+      <div id="rl-notes-body" class="rl-notes-body rl-notes-modal-body"></div>
+      <div class="rl-modal-actions">
+        <button id="btn-notes-close" class="rl-ghost-btn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Добавить репозиторий -->
+  <div id="modal-add" class="rl-modal hidden">
+    <div class="rl-modal-card">
+      <div class="rl-modal-kicker">GITHUB REPOSITORY</div>
+      <h3>Добавить игру с GitHub</h3>
+      <label class="rl-field">
+        <span>Репозиторий (owner/repo или ссылка https://github.com/...)</span>
+        <input id="inp-repo" type="text" placeholder="username/my-game">
+      </label>
+      <label class="rl-field">
+        <span>Отображаемое название (необязательно)</span>
+        <input id="inp-title" type="text" placeholder="Five Nights at Garnitura's">
+      </label>
+      <label class="rl-field">
+        <span>Имя .exe для запуска (если в архиве несколько, необязательно)</span>
+        <input id="inp-exe" type="text" placeholder="Автоопределение">
+      </label>
+      <div class="rl-modal-actions">
+        <button id="btn-add-confirm" class="rl-play-btn sm" type="button">Добавить</button>
+        <button id="btn-add-cancel" class="rl-ghost-btn" type="button">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Ошибка подключения к GIT -->
+  <div id="modal-git-error" class="rl-modal hidden">
+    <div class="rl-modal-card">
+      <div class="rl-modal-kicker">GIT CONNECTION ERROR</div>
+      <h3>⚠ Ошибка подключения к GIT</h3>
+      <p style="margin:0 0 16px;font-size:13.5px;line-height:1.55;color:#cfd5e2;">
+        Нет связи с серверами GitHub. Вы можете воспользоваться резервной копией (бэкапом) на Google Диске или повторить подключение.
+      </p>
+      <div class="rl-modal-actions" style="flex-wrap:wrap;">
+        <button id="btn-git-gdrive" class="rl-play-btn sm" type="button">☁ Google Диск (Бэкап)</button>
+        <button id="btn-git-retry" class="rl-ghost-btn" type="button">↻ Повторить</button>
+        <button id="btn-git-close" class="rl-ghost-btn" type="button">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rl-toast" class="rl-toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
